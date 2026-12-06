@@ -2,6 +2,12 @@
 This Library is developed for people who want Low Level Control over the SO101 Serial Motors without LeRobot overhead. This will mainly be a .md repo with code examples with some concepts related to the SO101 motor control. This is still under development. The repo will be updated as and when major chunks of the library get created. 
 
 ## Reason for creating this
-I decided to create this library when I struggled to find proper documentations and datasheet for the servo STS3215 motor. Moreover, the datasheet was not translated in English and had very limited information/Documentation. The Python SDK has a load of information but reading it for first-timers can be cumbersome. I believe, having a low-level control and understanding which I aim to do through this repo will give you a better appreciation for the system as a whole you will build.
+I decided to create this repo when I struggled to find proper documentations and datasheet for the servo STS3215 motor. Moreover, the datasheet was not translated in English and had very limited information/Documentation. The Python SDK has a load of information but reading it for first-timers can be cumbersome. I believe, having a low-level control and understanding which I aim to do through this repo will give you a better appreciation for the system as a whole you will build.
 
-## 
+## Basics: Which Motor and Why for an SO101?
+### 7.4V Motor
+I've you are following the original SO101 github repo or buying a kit, you will most primarily be working with the 7.4V motor (do check this with this reseller or website you are buying at). This is its voltage rating. This motor is also rated at 19.5 kg.cm. This means it can hold a maximum weight of 19.5kg at 1cm (maximum stall torque) as stated by the manufacturer. However, we do not want to push these motors to its absolute limit and want to keep them at their safe torque limits (30-50% of stall torque).
+
+At this rating, commonly 7.4V motor, you have 2 brands 'Feetech'(STS3215) and 'Waveshare'(ST3215) which sell the exact same motor with different nomenlature. This motor is cheaper and good for getting started.
+
+Both the brands also sell their bigger motor (in terms of rating), the 12V rated 30kg.cm motor. These are slightly expensive than their 7.4V variants but have a higher stalling torque, which can be used for manipulation of slightly heavier objects 
