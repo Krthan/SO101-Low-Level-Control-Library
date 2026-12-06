@@ -18,3 +18,34 @@ Note: If you buy the leader+follower kit you don't have to worry about the motor
 **TLDR:** It doesn't matter which brand as they are just different brands making the same motor, but knowing the rating of your motors matter 
 
 ## Basics: Motor Description (Registers)
+Each STS3215 12V motor has registers which can help customize the motor's working. These are lowest level of control you can get to and is supported by Waveshare's SDK. Below, is the map for each of registers (address), it possible values and a description
+
+| Name | Address | Values | Description |
+|---|---|---|---|
+| 1M Baudrate | 0 | 0 (Enabled); 1 (Disabled) | This register is used to enable the baud rate for the communication|
+| 500000 Baudrate | 1 | 0 (Enabled); 1 (Disabled) | This register is used to enable the baud rate for the communication|
+| 250000 Baudrate | 2 | 0 (Enabled); 1 (Disabled) | This register is used to enable the baud rate for the communication|
+| 128000 Baudrate | 3 | 0 (Enabled); 1 (Disabled) | This register is used to enable the baud rate for the communication|
+| 115200 Baudrate | 4 | 0 (Enabled); 1 (Disabled) | This register is used to enable the baud rate for the communication|
+| 76800 Baudrate | 5 | 0 (Enabled); 1 (Disabled) | This register is used to enable the baud rate for the communication|
+| 57600 Baudrate | 6 | 0 (Enabled); 1 (Disabled) | This register is used to enable the baud rate for the communication|
+| 38400 Baudrate | 7 | 0 (Enabled); 1 (Disabled) | This register is used to enable the baud rate for the communication|
+| EEPROM Registers |
+| Lower Bits of Model Info| 4 |(Read only gives you model number's lower bits - Little Endian)| Gives model number|
+| Higher Bits of Model Info| 4| (Read only gives you model number's higher bits - Little Endian)| Gives model number|
+| ID |5| 1 - 253 | Used to identify the motor when daisy-chained |
+| Baudrate |6| | Set Baudrate for communication |
+| Minimum Angle limit - Lower Bits | 9 | | Describes the minimum angle limit in encoder ticks (LSB)|
+| Minimum Angle limit - Higher Bits | 10 | | Describes the minimum angle limit in encoder ticks (MSB)|
+| Max. Angle limit - Lower Bits | 11 | | Describes the max angle limit in encoder ticks (LSB)|
+| Max. Angle limit - Higher Bits | 12 | | Describes the max angle limit in encoder ticks (MSB)|
+| CW Dead | 26 | |  |
+| CCW Dead | 27 | |  |
+| Offset - Lower Bits | 31 | | Describes the homing offset set from the absolute encoder ticks (LSB) |
+| Offset - Higher Bits | 32 | | Describes the homing offset set from the absolute encoder ticks (MSB) |
+| Mode | 33 | 0 - Position Mode (Default); 1 - Constant Speed (Wheel); 2 - PWM (open-loop); 3 - Step Servo | Describes the Operating Mode of the Motor |
+| SRAM Registers |
+| Torque Enabling | 40 |0 (Torque is not active - can rotate motor freely); 1 (Torque is active - motor will resist change) | This register is an important one; It decides whether a motor should hold its position or be free to move|
+
+
+
