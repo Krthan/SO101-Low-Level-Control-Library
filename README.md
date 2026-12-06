@@ -8,6 +8,11 @@ I decided to create this repo when I struggled to find proper documentations and
 ### 7.4V Motor
 I've you are following the original SO101 github repo or buying a kit, you will most primarily be working with the 7.4V motor (do check this with this reseller or website you are buying at). This is its voltage rating. This motor is also rated at 19.5 kg.cm. This means it can hold a maximum weight of 19.5kg at 1cm (maximum stall torque) as stated by the manufacturer. However, we do not want to push these motors to its absolute limit and want to keep them at their safe torque limits (30-50% of stall torque).
 
-At this rating, commonly 7.4V motor, you have 2 brands 'Feetech'(STS3215) and 'Waveshare'(ST3215) which sell the exact same motor with different nomenlature. This motor is cheaper and good for getting started.
+At this rating, commonly 7.4V motor, you have 2 brands 'Feetech'(STS3215) and 'Waveshare'(ST3215) which sell the exact same motor with different nomenlature. This motor is cheaper and good for getting started. Community users report a maximum of 400g of lifting capacity with these motors on SO101
 
-Both the brands also sell their bigger motor (in terms of rating), the 12V rated 30kg.cm motor. These are slightly expensive than their 7.4V variants but have a higher stalling torque, which can be used for manipulation of slightly heavier objects 
+### 12V Motor
+Both the brands also sell their bigger motor (in terms of rating), the 12V rated 30kg.cm motor. These are slightly expensive than their 7.4V variants but have a higher stalling torque, which can be used for manipulation of slightly heavier objects with a payload capacity of around 700g
+
+Note: If you buy the leader+follower kit you don't have to worry about the motors but it is however good to know the limits of what you'll recieve
+
+TLDR: It doesn't matter which brand as they are just different brands making the same motor, but knowing the rating of your motors matter 
