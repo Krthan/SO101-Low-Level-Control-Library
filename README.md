@@ -18,7 +18,18 @@ Note: If you buy the leader+follower kit you don't have to worry about the motor
 **TLDR:** It doesn't matter which brand as they are just different brands making the same motor, but knowing the rating of your motors matter 
 
 ## Basics: Motor Description (Registers)
-Each STS3215 12V motor has registers which can help customize the motor's working. These are lowest level of control you can get to and is supported by Waveshare's SDK. Below, the register map for the STS3215 motors are given in under `assets/ST3215 memory register map-EN.xls`
+Each STS3215 12V motor has registers which can help customize the motor's working. These are lowest level of control you can get to and is supported by Waveshare's SDK. Below, the register map for the STS3215 motors are given in under `assets/ST3215 memory register map-EN.xls`. It is given for 7.4V motor but it follows for the 12V variant as well. 
+
+## Monitoring and Logging
+While low-level logging gives us freedom to customize each motor to our liking, it comes at a cost. For this I have a functionality to monitor my servo states like:
+- Position
+- Speed
+- Voltage
+- Current
+- Temperature
+- Load
+
+
 
 
 
