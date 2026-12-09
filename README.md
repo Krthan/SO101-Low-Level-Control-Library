@@ -29,6 +29,16 @@ While low-level logging gives us freedom to customize each motor to our liking, 
 - Temperature
 - Load
 
+## Servo Driver (On Top of SDK)
+
+## Basic Classical Control of SO101
+
+## Modern Control of SO101
+
+## Machine Learning Control of SO101
+
+
+
 
 
 
