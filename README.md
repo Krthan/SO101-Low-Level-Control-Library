@@ -44,7 +44,7 @@ I use the calibration file produced by the Lerobot Calibration sequence to cap m
 ### Set and Get Servo Positions
 Getting the Servo postions `get_servo_position` of a specififed ID and then setting `set_sevo_position` the positions to its target with a tolerance of 5 ticks and 15 seconds time limit
 ### Joint Angles to Encoder Ticks (vice versa)
-When we read the positions either through `packetHandler.ReadPos` or register read, we read the positions of the motor taking into account of the homing offset (which is set during the calibration). This is done, such that the SO101's arm at all 0.0 rad joitnt angles read 2047 ticks. Hence, to convert our joint angles from radians to encoder ticks and vice versa, we use the formula
+When we read the positions either through `packetHandler.ReadPos` or register read, we read the positions of the motor taking into account of the homing offset (which is set during the calibration). This is done, such that the SO101's arm at all 0.0 rad joitnt angles read 2047 ticks. Hence, to convert our joint angles to encoder ticks and vice versa, we use the formula
 
 ```math
 \text{ticks} = \text{int}\left(2047 + \frac{\text{joint\_angles\_in\_degrees} \times 2047}{180}\right)
