@@ -32,6 +32,28 @@ While low-level logging gives us freedom to customize each motor to our liking, 
 The Waveshare's SDK only provides api to read the position, position along with speed. You can read the other states by reading the registers at each servos. Reading the states for all servos came out to be 20-25ms (4-5ms per servo), I've optimized this through block-reading the registers and performing the conversions using the `protocol_packet_handler.readTxRx` from the SDK. The states hold (almost) contiguous memory addresses from `56-70`, which makes block-reading possible and a faster rate (x4 times faster) 5.5-7ms (~1ms per sevo). Previously, my streaming rate was capped at 20 Hz which is now improved to 50 Hz without drop in losses. A further improvement would be to read all the servos in a single 'GroupRead' which will optimize the time taken much further. With that being said, 50Hz is enough to use a gui to create a dashboard of the servo states. 
 
 ## Servo Driver (On Top of SDK)
+The servo driver module that I've written has a few basic functionalities:
+- Joint Angles to Encoder ticks vice versa
+- Set and Get Servo Positions
+- Relax Servo Torque
+- Go 2 Home
+- Go 2 Zero positions
+
+I use the calibration file produced by the Lerobot Calibration sequence to cap my servo limits. Feel free to use your own calibration file
+
+### Set and Get Servo Positions
+Getting the Servo postions `get_servo_position` of a specififed ID and then setting `set_sevo_position` the positions to its target with a tolerance of 5 ticks and 15 seconds time limit
+### Joint Angles to Encoder Ticks (vice versa)
+When we read the positions either through `packetHandler.ReadPos` or register read, we read the positions of the motor taking into account of the homing offset (which is set during the calibration). This is done, such that the SO101's arm at all 0.0 rad joitnt angles read 2047 ticks. Hence, to convert our joint angles from radians to encoder ticks and vice versa, we use the formula
+
+$$
+\text{ticks} = \text{int}\left(2047 + \frac{\text{joint\_angles\_in\_degrees} \times 2047}{180}\right)
+$$
+
+$$
+\text{joint\_angles\_in\_degrees} = \frac{(\text{ticks} - 2047) \times 180}{2047}
+$$
+
 
 
 ## Basic Classical Control of SO101
