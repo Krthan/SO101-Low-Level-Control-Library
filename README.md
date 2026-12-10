@@ -21,7 +21,7 @@ Note: If you buy the leader+follower kit you don't have to worry about the motor
 Each STS3215 12V motor has registers which can help customize the motor's working. These are lowest level of control you can get to and is supported by Waveshare's SDK. Below, the register map for the STS3215 motors are given in under `assets/ST3215 memory register map-EN.xls`. It is given for 7.4V motor but it follows for the 12V variant as well. 
 
 ## Monitoring and Logging
-While low-level logging gives us freedom to customize each motor to our liking, it comes at a cost. For this I have a functionality to monitor my servo states like:
+While low-level logging gives us freedom to customize each motor to our liking, it comes at a cost. For this I have a functionality to monitor the servo states:
 - Position
 - Speed
 - Voltage
@@ -29,7 +29,10 @@ While low-level logging gives us freedom to customize each motor to our liking, 
 - Temperature
 - Load
 
+The Waveshare's SDK only provides api to read the position, position along with speed. You can read the other states by reading the registers at each servos. Reading the states for all servos came out to be 20-25ms (4-5ms per servo), I've optimized this through block-reading the registers and performing the conversions using the `protocol_packet_handler.readTxRx` from the SDK. The states hold (almost) contiguous memory addresses from `56-70`, which makes block-reading possible and a faster rate (x4 times faster) 5.5-7ms (~1ms per sevo). Previously, my streaming rate was capped at 20 Hz which is now improved to 50 Hz without drop in losses. A further improvement would be to read all the servos in a single 'GroupRead' which will optimize the time taken much further. With that being said, 50Hz is enough to use a gui to create a dashboard of the servo states. 
+
 ## Servo Driver (On Top of SDK)
+
 
 ## Basic Classical Control of SO101
 
