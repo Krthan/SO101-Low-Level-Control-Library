@@ -46,15 +46,22 @@ Getting the Servo postions `get_servo_position` of a specififed ID and then sett
 ### Joint Angles to Encoder Ticks (vice versa)
 When we read the positions either through `packetHandler.ReadPos` or register read, we read the positions of the motor taking into account of the homing offset (which is set during the calibration). This is done, such that the SO101's arm at all 0.0 rad joitnt angles read 2047 ticks. Hence, to convert our joint angles from radians to encoder ticks and vice versa, we use the formula
 
-$$
+```math
 \text{ticks} = \text{int}\left(2047 + \frac{\text{joint\_angles\_in\_degrees} \times 2047}{180}\right)
-$$
+```
 
-$$
+```math
 \text{joint\_angles\_in\_degrees} = \frac{(\text{ticks} - 2047) \times 180}{2047}
-$$
+```
 
+### Relax Servo Torque
+During the position control mode, when we set the servo positions, the servos are designed to hold this position by default. So the servos resist external torques that change the servo's positions. However, we may not want this functionality when the task requires the ability to move the robot freely or when we want to switch off the robot safely. This method currently relaxes the servos by the id.
 
+### Go 2 Home
+I've set the Home position to be the crouched position of the SO101. This position is set when you're done working with the robot. Each motor is sequentially set to its position in the reverse order from the wrist to base and then relaxed
+
+### Go 2 Zero
+The Zero Position is LeRobot's Zero Position (inverted L shaped). It holds its position
 
 ## Basic Classical Control of SO101
 
